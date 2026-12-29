@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taskmanager-api"
+version = "1.0.0"
+description = "Task management REST API built with FastAPI, SQLAlchemy and SQLite."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "TaskManager API Contributors" }]
+keywords = ["fastapi", "rest-api", "sqlalchemy", "sqlite", "tasks"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Framework :: FastAPI",
+    "License :: OSI Approved :: MIT License",
+]
+
+dependencies = [
+    "fastapi==0.170.2",
+    "pydantic==2.14.4",
+    "uvicorn[standard]==0.58.0",
+    "SQLAlchemy==2.1.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "httpx==0.29.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
